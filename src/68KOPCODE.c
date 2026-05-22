@@ -5247,9 +5247,9 @@ OPCODE_HANDLER M68K_OPCODE_HANDLER_TABLE[] =
     // HANDLER                  MASK        MATCH       CYCLES
     {ABCD_8_DN_DY,              0xF1F8,     0xC100,     6},   // ABCD Dy, Dx
     {ABCD_8_PD_AY,              0xF1F8,     0xC108,     18},  // ABCD -(Ay), -(An)
-    {ADD_8_EA_DN,               0xF1FF,     0xD039,     4 + M68K_EA_CYCLES_BW(M68K_EA_EXT, M68K_EA_EXT_ABS_L)},  // ADD.B <ea>,Dn
-    {ADD_16_EA_DN,              0xF1FF,     0xD079,     4 + M68K_EA_CYCLES_BW(M68K_EA_EXT, M68K_EA_EXT_ABS_L)},  // ADD.W <ea>,Dn
-    {ADD_32_EA_DN,              0xF1FF,     0xD0B9,     6 + M68K_EA_CYCLES_L(M68K_EA_EXT, M68K_EA_EXT_ABS_L)},  // ADD.L <ea>,Dn
+    {ADD_8_EA_DN,               0xF1C0,     0xD000,     4},  // ADD.B <ea>,Dn
+    {ADD_16_EA_DN,              0xF1C0,     0xD040,     4},  // ADD.W <ea>,Dn
+    {ADD_32_EA_DN,              0xF1C0,     0xD080,     6},  // ADD.L <ea>,Dn
     {ADD_8_D_0,                 0xF1F8,     0xD000,     4},  // ADD.B Dn, Dm
     {ADD_16_D_0,                0xF1F8,     0xD040,     4},  // ADD.W Dn, Dm
     {ADD_32_D_0,                0xF1F8,     0xD080,     6},  // ADD.L Dn, Dm
@@ -5645,7 +5645,31 @@ void M68K_BUILD_OPCODE_TABLE(void)
             if ((INDEX & OPCODE->MASK) == OPCODE->MATCH)
             {
                 M68K_OPCODE_JUMP_TABLE[INDEX] = OPCODE->HANDLER;
-                CYCLE_RANGE[INDEX] = OPCODE->CYCLES;     
+                
+                // 22/05/26
+                // ACCOUNT FOR THE VARIANCE IN EA SIZE SUCH THAT
+                // THE CYCLES CAN BE HANLDED MORE DYNAMICALLY
+                //
+                // LEVERAGE M68K_EXTRACT_BITS TO PRECISELY
+                // ACCESS THE CYCLE COUNTS FROM THE WORD 
+                // IN CONJUNCTION WITH THE LOOKUP TABLE
+
+                if((OPCODE->MASK & 0x3F) == 0)
+                {
+                    U8 MODE = M68K_EXTRACT_BITS(INDEX, 3, 5);
+                    U8 XN = M68K_EXTRACT_BITS(INDEX, 0, 2);
+                    U8 SIZE = M68K_EXTRACT_BITS(OPCODE->MATCH, 6, 7);
+
+                    CYCLE_RANGE[INDEX] = OPCODE->CYCLES 
+                                        + ((SIZE == 2)
+                                        ? M68K_EA_CYCLES_L[MODE][XN]
+                                        : M68K_EA_CYCLES_BW[MODE][XN]);
+                }
+
+                else
+                {
+                    CYCLE_RANGE[INDEX] = OPCODE->CYCLES;
+                }
             }
         }
 
