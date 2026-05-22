@@ -5270,7 +5270,7 @@ OPCODE_HANDLER M68K_OPCODE_HANDLER_TABLE[] =
 
 
     {ADDA_16_EA_0,              0xF1C0,     0xD0C0,     8},  // ADDA.W <ea>,An
-    {ADDA_32_EA_0,              0xF1C0,     0xD1C0,     12},  // ADDA.L <ea>,An
+    {ADDA_32_EA_0,              0xF1C0,     0xD1C0,     6},  // ADDA.L <ea>,An
     {ADDA_16_AN_AY,             0xF1F8,     0xD0C8,     8},  // ADDA.W An, Ay
     {ADDA_32_AN_AY,             0xF1F8,     0xD1C8,     12},  // ADDA.L An, Ay
     {ADDA_16_PD_AY,             0xF1F8,     0xD0E0,     14},  // ADDA.W -(An), Ay
@@ -5646,14 +5646,14 @@ void M68K_BUILD_OPCODE_TABLE(void)
                 // ACCESS THE CYCLE COUNTS FROM THE WORD 
                 // IN CONJUNCTION WITH THE LOOKUP TABLE
 
-                if((OPCODE->MASK & 0x3F) == 0)
+                if(OPCODE->MASK == 0xF1C0)
                 {
                     U8 MODE = M68K_EXTRACT_BITS(INDEX, 3, 5);
                     U8 XN = M68K_EXTRACT_BITS(INDEX, 0, 2);
-                    U8 SIZE = M68K_EXTRACT_BITS(OPCODE->MATCH, 6, 7);
+                    U8 SIZE = M68K_EXTRACT_BITS(OPCODE->MATCH, 6, 8);
 
                     CYCLE_RANGE[INDEX] = OPCODE->CYCLES 
-                                        + ((SIZE == 2)
+                                        + ((SIZE == 2 || SIZE == 7)
                                         ? M68K_EA_CYCLES_L[MODE][XN]
                                         : M68K_EA_CYCLES_BW[MODE][XN]);
                 }
