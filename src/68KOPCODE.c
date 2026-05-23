@@ -677,7 +677,7 @@ M68K_MAKE_OPCODE(ADDA, 32, EA, 0)
     if(MODE == M68K_EA_EXT && 
         M68K_EXTRACT_BITS(M68K_REG_IR, 0, 2) == M68K_EA_EXT_IMM)
     {
-        SRC = (S16)M68K_READ_32(M68K_REG_PC);
+        SRC = (S32)M68K_READ_32(M68K_REG_PC);
         M68K_REG_PC += 4;
     }
 
