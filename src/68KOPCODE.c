@@ -5429,7 +5429,7 @@ OPCODE_HANDLER M68K_OPCODE_HANDLER_TABLE[] =
     {LSR_8_S_0,                 0xF1F8,     0xE008,     6},  // LSR.B Dn,Dy
     {LSR_16_S_0,                0xF1F8,     0xE048,     6},  // LSR.W Dn,Dy
     {LSR_32_S_0,                0xF1F8,     0xE088,     8},  // LSR.L Dn,Dy
-    {MOVE_8_D_0,                0xF1F8,     0x1000,     8},   // MOVE.B Dn,Dy 
+    {MOVE_8_D_0,                0xF1F8,     0x1000,     4},   // MOVE.B Dn,Dy 
     {MOVE_16_D_0,               0xF1F8,     0x3000,     8},   // MOVE.W Dn,Dy 
     {MOVE_32_D_0,               0xF1F8,     0x2000,     20},   // MOVE.L Dn,Dy
     {MOVE_8_A_0,                0xF1F8,     0x1008,     4},   // MOVE.B An, Ay
@@ -5443,7 +5443,7 @@ OPCODE_HANDLER M68K_OPCODE_HANDLER_TABLE[] =
     {MOVE_32_D_I,               0xF1FF,     0x203C,     20},    // MOVE.L <imm> Dn
     {MOVE_16_PRE_DEC_IMM,       0xF1F8,     0x3028,     16},   // MOVE.W -(An), Dn
     {MOVE_32_PRE_DEC_IMM,       0xF1F8,     0x2028,     24},   // MOVE.L -(An), Dn
-    {MOVE_32_D_POST_DEC,        0xF1F8,     0x2100,     14},  // MOVE.L, Dn, -(SP)
+    {MOVE_32_D_POST_DEC,        0xF1F8,     0x2100,     12},  // MOVE.L, Dn, -(SP)
     {MOVE_8_PI_A,               0xF1F8,     0x10D8,     12},  // MOVE.B (An)+, (Ay)+
     {MOVE_16_PI_A,              0xF1F8,     0x30D8,     12},  // MOVE.W (An)+, (Ay)+
     {MOVE_32_PI_A,              0xF1F8,     0x20D8,     12},  // MOVE.L (An)+, (Ay)+
@@ -5496,7 +5496,7 @@ OPCODE_HANDLER M68K_OPCODE_HANDLER_TABLE[] =
     {MOVE_16_PD_DISP,           0xF1F8,     0x3028,     10},  // MOVE.B -d(Dx), Dy 
     {MOVE_32_PD_DISP,           0xF1F8,     0x2028,     20},  // MOVE.L -d(Dx), Dy
     {MOVE_8_AY_IND,             0xF1F8,     0x1080,     10},  // MOVE.B Dn, (Ay)
-    {MOVE_16_AY_IND,            0xF1F8,     0x3080,     10},  // MOVE.W Dn, (Ay)
+    {MOVE_16_AY_IND,            0xF1F8,     0x3080,     8},  // MOVE.W Dn, (Ay)
     {MOVE_32_AY_IND,            0xF1F8,     0x2080,     20},  // MOVE.L Dn, (Ay)
     {MOVE_8_AN_IND,             0xF1F8,     0x1010,     20},  // MOVE.B (An), Dy
     {MOVE_16_AN_IND,            0xF1F8,     0x3010,     20},  // MOVE.W (An), Dy
