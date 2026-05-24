@@ -1455,6 +1455,17 @@ M68K_MAKE_OPCODE(BLT, 16, 0, 0)
     }
 }
 
+M68K_MAKE_OPCODE(BGE, 16, 0, 0)
+{
+    S16 OFFSET = (S16)(READ_IMM_16());
+    
+    if(!((M68K_FLAG_N ^ M68K_FLAG_V) & 0x80))
+    {
+        M68K_REG_PC -= 2;
+        M68K_BRANCH_16(OFFSET);
+    }
+}
+
 M68K_MAKE_OPCODE(BSET, 8, S, AI)
 {
     unsigned MASK = 1 << M68K_READ_8(0) & 7;
@@ -5347,6 +5358,7 @@ OPCODE_HANDLER M68K_OPCODE_HANDLER_TABLE[] =
     {BCLR_8_D_EA,               0xF1FF,     0x01B9,     10}, // BCLR.B <ea>, Dy
     {BRA_LABEL_0_0,             0xFF00,     0x6000,     10}, // BRA <label>
     {BEQ_LABEL_DISP_ALL,        0xFF00,     0x6700,     10}, // BEQ <label>
+    {BGE_16_0_0,                0xFFFF,     0x6C00,     10},  // BGE <ea>
     {BLT_16_0_0,                0xFFFF,     0x6D00,     10},  // BLT <ea>
     {BNE_8_0_0,                 0xFF00,     0x6600,     10},  // BNE <ea>
     {BNE_16_0_0,                0xFFFF,     0x6600,     12},  // BNE <ea>
