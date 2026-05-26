@@ -3883,6 +3883,19 @@ M68K_MAKE_OPCODE(MOVE, 32, IMM, EA)
     M68K_WRITE_32(EA, RESULT);
 }
 
+M68K_MAKE_OPCODE(MOVE, 32, IMM, IND)
+{
+    unsigned RESULT = READ_IMM_32();
+    unsigned EA = M68K_ADDRESS_LOW;
+
+    M68K_FLAG_N = M68K_MASK_OUT_ABOVE_32(RESULT);
+    M68K_FLAG_Z = RESULT;
+    M68K_FLAG_C = 0;
+    M68K_FLAG_V = 0;
+
+    M68K_WRITE_32(EA, RESULT);
+}
+
 M68K_MAKE_OPCODE(MULS, 16, D, 0)
 {
     unsigned* DEST = &M68K_DATA_LOW;
@@ -5573,6 +5586,7 @@ OPCODE_HANDLER M68K_OPCODE_HANDLER_TABLE[] =
     {MOVE_32_IMM_DN,            0xFFF8,     0x21C0,     16}, // MOVE.L Dn, #<ea>
     {MOVE_16_IMM_EA,            0xFFFF,     0x31FC,     12}, // MOVE.W #imm, #<ea>
     {MOVE_32_IMM_EA,            0xFFFF,     0x21FC,     16}, // MOVE.L #imm, #<ea>
+    {MOVE_32_IMM_IND,           0xFFFF,     0x217C,     24}, // MOVE.L #imm, (Ay)
     {MULS_16_D_0,               0xF1F8,     0xC1C0,     8}, // MULS.W Dn,Dy
     {MULU_16_D_0,               0xF1F8,     0xC0C0,     8}, // MULU.W Dn,Dy
     {MULS_16_I_0,               0xF1FF,     0xC1FC,     4}, // MULS.W #imm, Dn
