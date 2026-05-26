@@ -3559,6 +3559,38 @@ M68K_MAKE_OPCODE(MOVEM, 32, POST_INC, A)
     M68K_BASE_ADDRESS_HOOK(M68K_REG_BASE);
 }
 
+M68K_MAKE_OPCODE(MOVEM, 16, ABS, REGS)
+{
+    unsigned INDEX = 0;
+    unsigned LIST = READ_IMM_16();
+    unsigned EA = M68K_ADDRESS_LOW;
+
+    for(; INDEX < 16; INDEX++)
+    {
+        if(LIST & (1 << INDEX))  
+        {
+            M68K_REG_D[INDEX] = M68K_READ_16(EA);  
+            EA += 2;
+        }
+    }
+}
+
+M68K_MAKE_OPCODE(MOVEM, 32, ABS, REGS)
+{
+    unsigned INDEX = 0;
+    unsigned LIST = READ_IMM_32();
+    unsigned EA = M68K_ADDRESS_LOW;
+
+    for(; INDEX < 16; INDEX++)
+    {
+        if(LIST & (1 << INDEX))  
+        {
+            M68K_REG_D[INDEX] = M68K_READ_32(EA);  
+            EA += 4;
+        }
+    }
+}
+
 M68K_MAKE_OPCODE(MOVEP, 16, ER, 0)
 {
     unsigned EA = READ_IMM_16();
@@ -5525,6 +5557,8 @@ OPCODE_HANDLER M68K_OPCODE_HANDLER_TABLE[] =
     {MOVEM_32_IND_A,            0xFFF8,     0x4CD0,     12}, // MOVEM.L (An), <reglist>
     {MOVEM_16_POST_INC_A,       0xFFF8,     0x4C98,     14}, // MOVEM.W (An)+, <reglist> 
     {MOVEM_32_POST_INC_A,       0xFFF8,     0x4CD8,     16}, // MOVEM.L (An)+, <reglist> 
+    {MOVEM_16_ABS_REGS,         0xFFFF,     0x4CB9,     20}, // MOVEM.W (ABS.W), <reglist>
+    {MOVEM_32_ABS_REGS,         0xFFFF,     0x4CF9,     20}, // MOVEM.L (ABS.W), <reglist>     
     {MOVEP_16_ER_0,             0xF1F8,     0x0188,     20}, // MOVEP.W Dn, disp(An)
     {MOVEP_32_ER_0,             0xF1F8,     0x01C8,     24}, // MOVEP.L Dn, disp(An)
     {MOVEQ_32_D_0,              0xF100,     0x7000,     4},  // MOVEQ #<data>,Dn
